@@ -6,6 +6,8 @@ import type {
   BundleInspection,
   CacheEntry,
   CleanReport,
+  InstalledApp,
+  ResidueScan,
   DiskTarget,
   DiskScanProgress,
   DnsAnswer,
@@ -57,6 +59,14 @@ export const system = {
   inspectBundle: (path: string) => cmd<BundleInspection>("inspect_bundle", { path }),
   clearQuarantine: (path: string, recursive = true) =>
     cmd<QuarantineResult>("clear_quarantine", { path, recursive }),
+};
+
+export const uninstaller = {
+  listApps: () => cmd<InstalledApp[]>("list_installed_apps"),
+  appIcon: (appPath: string) => cmd<string | null>("app_icon", { appPath }),
+  findResidues: (appPath: string) => cmd<ResidueScan>("find_app_residues", { appPath }),
+  uninstall: (appPath: string, residuePaths: string[], includeApp: boolean) =>
+    cmd<CleanReport[]>("uninstall_app", { appPath, residuePaths, includeApp }),
 };
 
 /* -------------------------------- Network -------------------------------- */

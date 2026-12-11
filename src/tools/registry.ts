@@ -1,6 +1,7 @@
 import { lazy } from "react";
 import type { LazyExoticComponent, ComponentType } from "react";
 import {
+  AppWindow,
   Binary,
   Braces,
   CalendarClock,
@@ -101,6 +102,15 @@ export const TOOLS: ToolMeta[] = [
     icon: HardDrive,
     keywords: ["disk", "cache", "deriveddata", "npm", "pip", "cargo", "docker", "space"],
     component: view(() => import("@/tools/disk-cleaner")),
+  },
+  {
+    id: "app-uninstaller",
+    title: "App Uninstaller",
+    description: "Remove an app together with its preferences, caches, containers and every other leftover, moved to the Trash.",
+    category: "devops",
+    icon: AppWindow,
+    keywords: ["uninstall", "app", "remove", "residue", "leftover", "preferences", "cache", "trash", "applications"],
+    component: view(() => import("@/tools/app-uninstaller")),
   },
   {
     id: "ram-monitor",

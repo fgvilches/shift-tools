@@ -3,6 +3,23 @@
 Notable changes to shift-tools. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- **App Uninstaller** (DevOps & System): lists installed apps, finds their leftovers in
+  `~/Library` (preferences, caches, containers, saved state, launch agents…) and moves the app
+  plus the selected residues to the Trash. High-confidence matches (exact bundle id) are
+  preselected; shared-prefix and name matches are not. Protected and running apps are blocked,
+  and the backend re-validates every path against its own scan.
+- The App Uninstaller shows each app's real icon (read from the bundle's `.icns`, with a
+  fallback to the largest `.icns` when the declared file is renamed) and a relative size bar.
+- Moving an app to the Trash asks for explicit confirmation, and the leftovers card has its
+  own "Uninstall…" button that opens the same dialog.
+
+### Fixed
+- Test fixtures of the App Uninstaller shared one temporary directory, so parallel tests
+  deleted each other's files. Each test now owns its directory.
+
 ## [1.1.1] — 2026-11-20
 
 ### Fixed

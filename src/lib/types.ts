@@ -497,3 +497,32 @@ export interface UpdateProgress {
   chunk: number;
   total: number | null;
 }
+
+/* ------------------------------ App Uninstaller ------------------------------ */
+
+export interface InstalledApp {
+  name: string;
+  bundleId: string | null;
+  version: string | null;
+  path: string;
+  sizeBytes: number;
+  source: "applications" | "user-applications" | "utilities";
+  protected: boolean;
+  protectedReason: string | null;
+  running: boolean;
+  mas: boolean;
+}
+
+export interface Residue {
+  path: string;
+  kind: string;
+  sizeBytes: number;
+  confidence: "high" | "medium";
+  reason: string;
+  needsAdmin: boolean;
+}
+
+export interface ResidueScan {
+  app: InstalledApp;
+  residues: Residue[];
+}

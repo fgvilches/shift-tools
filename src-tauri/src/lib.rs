@@ -2,7 +2,7 @@ pub mod appupdate;
 mod commands;
 mod util;
 
-use commands::{network, security, system, testing};
+use commands::{network, security, system, testing, uninstaller};
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
@@ -43,6 +43,10 @@ pub fn run() {
             system::scan_large_files,
             system::trash_paths,
             system::request_location_permission,
+            uninstaller::list_installed_apps,
+            uninstaller::app_icon,
+            uninstaller::find_app_residues,
+            uninstaller::uninstall_app,
             // Network
             network::wifi_scan,
             network::bluetooth_devices,
